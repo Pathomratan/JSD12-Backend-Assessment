@@ -1,4 +1,5 @@
 node_modules/
+PROJECT-CHECKLIST.md
 
 .env
 .DS_Store
