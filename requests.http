@@ -1,0 +1,78 @@
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/
+
+### Get all products
+GET {{baseUrl}}/products
+
+### Get products filtered by name
+GET {{baseUrl}}/products?name=key
+
+### Get products sorted by price, low to high
+GET {{baseUrl}}/products?sort=price
+
+### Get one product by id
+GET {{baseUrl}}/products/1
+
+### Get one product that does not exist
+GET {{baseUrl}}/products/999
+
+### Add a product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Monitor25in",
+  "price": 59,
+  "quantity": 7
+}
+
+### Add a product with missing required fields
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### Add a product with invalid price type
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Desk",
+  "price": "not a number"
+}
+
+### Patch a product
+PATCH {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "price": 59.99
+}
+
+### Patch a product that does not exist
+PATCH {{baseUrl}}/products/999
+Content-Type: application/json
+
+{
+  "price": 59.99
+}
+
+### Replace a product
+PUT {{baseUrl}}/products/2
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "quantity": 3
+}
+
+### Delete a product
+DELETE {{baseUrl}}/products/2
+
+### Delete a product that does not exist
+DELETE {{baseUrl}}/products/999
